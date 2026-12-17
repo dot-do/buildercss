@@ -1,5 +1,37 @@
 # BuilderCSS
 
+## Working preview
+
+[Waymark](apps/site/README.md) builds a marketing site, journal, walk directory, API reference and slide deck from [one set of Markdown files](apps/site/content/). Each route has one semantic HTML document. Switch between Editorial, Studio, Technical, Callboard and Fenceline on any page, then change the palette and light or dark mode independently.
+
+Run from the repository root with Node.js 22 and pnpm 9.
+
+```sh
+pnpm --filter buildercss --filter 'site...' install
+pnpm site
+```
+
+Open the URL Vite prints. Use the bottom bar to compare designs, inspect the Markdown and HTML, or download the source. Start with the [homepage](apps/site/content/index.md), [authoring guide](apps/site/content/docs/markdown.md) or [standalone CSS instructions](apps/site/README.md#use-the-css-with-your-own-html). Run `pnpm site:build` for static output and `pnpm site:test` for the content checks.
+
+## Preview your own Markdown
+
+The [BuilderCSS CLI](package/README.md#markdown-cli) ships with `@buildercss/core`. Use the workspace command while developing.
+
+```sh
+pnpm buildercss serve README.md
+pnpm buildercss render notes.md --slides -o talk.html
+pnpm buildercss render ./notes --out ./public
+printf '# Hello\n\nFrom a terminal.\n' | pnpm --silent buildercss render - > hello.html
+```
+
+Local rendering and serving work offline. To create a temporary **public** Cloudflare preview, run `pnpm buildercss publish ./notes` for your own Markdown or `pnpm site:publish` for the complete Waymark demo.
+
+---
+
+## Legacy README
+
+The material below describes earlier experiments. The working preview uses the [site guide](apps/site/README.md) and [builder.css](package/styles/builder.css). Legacy MDXLD types, paths and stylesheet URLs may differ from the current implementation.
+
 Semantic HTML templates and CSS-only theming for MDXLD document types. Inspired by [PicoCSS](https://picocss.com) but with **pure semantic element selectors** - no classes needed.
 
 ## Philosophy

@@ -28,7 +28,8 @@
   "files": [
     "dist",
     "styles",
-    "templates"
+    "templates",
+    "cli"
   ],
   "scripts": {
     "build": "tsup && pnpm build:types",
@@ -36,7 +37,8 @@
     "build:css": "cat styles/variables.css styles/base.css styles/layouts/*.css styles/components/*.css > dist/buildercss.css",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test": "node --test test/*.test.mjs"
   },
   "keywords": [
     "css",
@@ -70,5 +72,20 @@
   "peerDependencies": {
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
+  },
+  "bin": {
+    "buildercss": "./cli/index.mjs"
+  },
+  "dependencies": {
+    "marked": "15.0.12",
+    "yaml": "2.8.2"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
   }
 }

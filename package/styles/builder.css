@@ -1,0 +1,9 @@
+/* Standalone classless stylesheet. Each family implements the same HTML. */
+@layer foundation, templates, presentation;
+@import './families/base.css' layer(foundation);
+@import './families/editorial.css' layer(templates);
+@import './families/studio.css' layer(templates);
+@import './families/technical.css' layer(templates);
+@import './families/callboard.css' layer(templates);
+@import './families/fenceline.css' layer(templates);
+@import './families/slides.css' layer(presentation);

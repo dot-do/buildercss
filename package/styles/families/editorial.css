@@ -1,0 +1,138 @@
+/* Editorial — the proportions of a field guide, with folios and fine rules. */
+:root:is([data-template="editorial"], :not([data-template])) {
+  --display: var(--serif);
+  --folio: 500 .75rem/1.5 var(--mono);
+  --column: clamp(1.5rem, 4.5vw, 4.5rem);
+  body > header nav { border-bottom: 1px solid var(--rule); }
+  body > header nav strong a:hover { text-decoration: none; }
+  main :is(small, address), main > section > article footer ul,
+  [data-page="home"] main > section > h2, main > aside strong {
+    font: var(--folio);
+    text-transform: uppercase;
+    letter-spacing: .075em;
+    color: var(--accent);
+  }
+  main > :is(header, section) > a::after { content: '⟶' / ''; font: 1.2em/1 var(--sans); }
+  main > :is(header, section) > a:hover { opacity: 1; background: var(--ink); color: var(--paper); }
+
+  [data-page="home"] main {
+    > header {
+      display: grid;
+      gap: 1.5rem var(--column);
+      justify-items: start;
+      align-content: center;
+      padding-block: clamp(2.8rem, 5vw, 5rem);
+      > * { margin: 0; }
+      h1 { font-size: clamp(4.5rem, 9vw, 8rem); line-height: .9; letter-spacing: -.055em; }
+      > p { max-width: 39ch; }
+      > a { margin-top: .4rem; }
+      > figure { width: 100%; }
+      > pre { width: 100%; }
+      @media (min-width: 48rem) {
+        &:has(> figure) {
+          grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+          grid-template-rows: 1fr auto minmax(auto, .63fr);
+          > :is(h1, p, a) { grid-column: 1; }
+          > h1 { align-self: end; }
+          > a { align-self: start; }
+          > figure { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+          > figure img { aspect-ratio: 1.32; object-fit: cover; }
+        }
+        &:has(> pre) {
+          > h1 { font-size: clamp(3.25rem, 6.4vw, 6.5rem); }
+          > figure, > pre { grid-column: 2; grid-row: 1 / 4; }
+          > figure { align-self: stretch; position: relative; }
+          > figure img { position: absolute; height: 100%; }
+          > pre { z-index: 1; margin: 8rem 2rem 2rem; width: calc(100% - 4rem); align-self: end; font-size: .8rem; }
+        }
+      }
+    }
+    > section {
+      padding-block: var(--column);
+      border-top: 1px solid var(--rule);
+      > h2 { margin: 0; }
+      > ul strong { font: 500 clamp(1.65rem, 2vw, 2.1rem)/1.1 var(--display); letter-spacing: -.04em; }
+      > ul li { font-size: .98rem; line-height: 1.6; }
+      > blockquote { max-width: 28ch; border: 0; padding: 0; font: 430 clamp(2rem, 3.7vw, 3.65rem)/1.09 var(--display); letter-spacing: -.04em; text-wrap: pretty; }
+      > blockquote + p { margin-top: 1.6rem; color: var(--soft); }
+      > table td:first-child { font-weight: 550; }
+      > table :is(td, th):first-child { padding-left: 0; }
+      > table :is(td, th):last-child { text-align: right; padding-right: 0; }
+      > details:first-of-type { padding-top: 0; }
+      > details summary { font: 470 clamp(1.45rem, 2.2vw, 2rem)/1.2 var(--display); letter-spacing: -.035em; }
+      > details summary::marker { color: var(--accent); font-size: .6em; }
+      &:has(> a) {
+        text-align: center;
+        padding: var(--space) var(--gutter);
+        background: var(--surface);
+        border: none;
+        > h2 { font: 440 clamp(2.5rem, 5vw, 5rem)/1 var(--display); letter-spacing: -.045em; text-transform: none; color: var(--ink); margin-bottom: .7rem; }
+      }
+      &:not(:has(> a, > article)) {
+        @media (min-width: 56rem) {
+          display: grid;
+          grid-template-columns: 23% minmax(0, 1fr);
+          > :not(h2) { grid-column: 2; }
+          > h2 { padding-top: .28em; }
+        }
+      }
+      @media (max-width: 55.99rem) { > h2 { margin-bottom: 1.75rem; } }
+    }
+  }
+
+  /* The journal opens on a featured story, then continues in two columns. */
+  :is([data-page="blog"], [data-page="directory"]) main > header {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 1rem var(--space);
+    border-bottom: 1px solid var(--rule);
+    padding-block: var(--column);
+    margin-bottom: 2rem;
+    p { margin-top: 0; max-width: 43ch; }
+  }
+  main > section:has(> article) {
+    row-gap: 2.25rem;
+    > article { border-bottom: 1px solid var(--rule); padding-bottom: 1.3rem; }
+    > article header :is(h2, h3) { margin: .65rem 0 .4rem; }
+    > article header p { font-size: 1rem; }
+    > article footer ul { font-size: .72rem; gap: .45rem 1rem; }
+    > article figure { overflow: clip; }
+    > article figure img { transition: transform .35s ease; }
+    > article:has(a:hover) img { transform: scale(1.035); }
+    > article figure:focus-within { outline: 3px solid var(--accent); outline-offset: 4px; }
+  }
+  @media (min-width: 48rem) {
+    [data-page="blog"] main > section {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      > article:first-of-type {
+        display: grid; grid-template-columns: 1.08fr 1fr; column-gap: var(--column);
+        grid-column: 1 / -1; padding-bottom: 2.5rem;
+        figure { grid-column: 1; grid-row: 1/3; align-self: center; }
+        header { align-self: end; }
+        header h2 { font-size: clamp(2.75rem, 5.3vw, 5rem); line-height: .98; letter-spacing: -.05em; margin: 1rem 0; }
+        header p { font: 420 clamp(1.3rem, 2vw, 1.7rem)/1.35 var(--serif); }
+      }
+    }
+  }
+  :is([data-page="post"], [data-page="walk"]) main > article {
+    max-width: 62rem;
+    > header { text-align: center; }
+    > header h1 { font-size: clamp(3.4rem, 7vw, 6.5rem); }
+    > header p { max-width: 51ch; margin-inline: auto; }
+    > header ul { justify-content: center; }
+    > header img { max-height: none; aspect-ratio: 1.95; }
+    > section { font: 420 clamp(1.23rem, 1.65vw, 1.46rem)/1.55 var(--serif); margin-top: 1rem; }
+    > section h2 { font-weight: 500; font-size: 1.6em; }
+  }
+  [data-page="docs"] main {
+    > article { line-height: 1.72; }
+    section { padding-top: 2.3rem; border-top: 1px solid var(--rule); }
+    section h3 { font-weight: 550; }
+  }
+  @media (max-width: 47.99rem) {
+    [data-page="home"] main > header { padding-block: 2.4rem; gap: 1.2rem; }
+    [data-page="home"] main > header h1 { font-size: clamp(3.6rem, 15vw, 5.5rem); }
+    [data-page="home"] main > header figure { margin-top: 1rem; }
+    [data-page="home"] main > section:has(> article) > h2 { margin: 0; }
+    [data-page="home"] main > section > ul { gap: 1.25rem; }
+    [data-page="home"] main > section > ul strong { margin-bottom: .25rem; }
+  }
+}

@@ -1,0 +1,51 @@
+/* Keep preview chrome independent of the design under test. */
+body:has(#appearance:not([hidden])) > footer { padding-bottom: 6rem; }
+#appearance {
+  position: fixed; inset: auto auto max(14px, env(safe-area-inset-bottom)) 50%; transform: translateX(-50%); z-index: 80;
+  display: flex; align-items: center; padding: 7px; border-radius: 17px;
+  color-scheme: dark; background: #191b1deF; backdrop-filter: blur(20px);
+  color: #fff; font: 500 .9rem/1.3 Inter, sans-serif;
+  border: 1px solid #ffffff26; box-shadow: 0 8px 36px #0b192636, 0 1px 4px #0b192625;
+  width: max-content; max-width: calc(100% - 16px);
+  label { white-space: nowrap; position: relative; display: grid; align-content: center; padding: 0 16px; height: 46px; }
+  label + label { border-left: 1px solid #ffffff30; }
+  label:has(select:hover) { background: #ffffff0e; }
+  label > span { color: #c2c5c6; font-size: 11px; letter-spacing: .02em; }
+  label::after { content: ''; position: absolute; right: 14px; bottom: 13px; width: 6px; height: 6px; transform: rotate(45deg); border: solid #ccc; border-width: 0 1.5px 1.5px 0; pointer-events: none; }
+  select { appearance: none; background: none; padding: 0 1.3rem 0 0; border: none; color: #fff; font-weight: 550; }
+  option { background: #1b1b1d; color: white; }
+  select[name="theme"] { padding-left: 1.25rem; }
+  label:has([name="theme"])::before { content: ''; position: absolute; width: .78rem; height: .78rem; border-radius: 100%; left: 16px; bottom: 9px; background: var(--ramp-soft); box-shadow: inset 0 0 0 1px #ffffff47; pointer-events: none; }
+  button { display: grid; place-content: center; width: 44px; height: 44px; background: #ffffff12; border-radius: 10px; border: none; }
+  button:hover { background: #ffffff24; }
+  :focus-visible { outline: 2px solid white; }
+  @media (max-width: 460px) {
+    padding: 5px;
+    font-size: 13px;
+    label { padding-inline: 10px; }
+    label::after { right: 10px; }
+    select { padding-right: 16px; }
+    label:has([name="theme"])::before { left: 9px; }
+    select[name="theme"] { padding-left: 16px; }
+  }
+  @media (max-width: 380px) {
+    font-size: 12px;
+    label { padding-inline: 7px; }
+    label::after { right: 6px; }
+    select[name="theme"] { padding-left: 0; }
+    label:has([name="theme"])::before { display: none; }
+  }
+}
+#source {
+  background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 14px; padding: 0;
+  width: min(52rem, 92vw); max-height: 88dvh; font: 500 .9rem/1.5 var(--sans);
+  &::backdrop { background: #0911159c; backdrop-filter: blur(4px); }
+  header, div { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding: .75rem 1.25rem; }
+  header { border-bottom: 1px solid var(--rule); font-family: var(--mono); }
+  button { background: none; border: 0; padding: .55rem .75rem; }
+  header button { margin-left: auto; font: 400 1.6rem/1 var(--sans); }
+  button[aria-pressed="true"] { background: var(--surface); color: var(--accent); }
+  a { margin-left: auto; }
+  pre { border-radius: 0; max-height: 58dvh; white-space: pre-wrap; font: .87rem/1.65 var(--mono); padding: 1.5rem; }
+}
+@media print { #appearance, #source { display: none !important; } }

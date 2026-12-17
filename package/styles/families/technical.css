@@ -1,0 +1,255 @@
+/* Technical — a field survey manual. Keep scale marks clear of the artwork. */
+html[data-template="technical"] {
+  --display: var(--sans);
+  --tech-gap: clamp(1rem, 2.6vw, 2.25rem);
+  --tech-tint: color-mix(in srgb, var(--accent) 6%, var(--paper));
+  --tech-label: 500 0.75rem/1.4 var(--mono);
+  --tech-scale: repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 8px);
+
+  body { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+  body > header { border-bottom: 1px solid var(--ink); }
+  body > footer { border-top: 1px solid var(--ink); }
+  body > header nav strong { letter-spacing: -0.045em; }
+  body > header nav ul a,
+  body > footer nav ul a,
+  body:not([data-page="slides"]) main :is(small, address, th),
+  main > aside strong {
+    font: var(--tech-label);
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+  }
+  body > header nav ul a[aria-current] {
+    color: var(--accent);
+    text-decoration: underline 2px;
+    text-underline-offset: 0.45em;
+  }
+  body:where(:not([data-page="slides"])) main {
+    :is(h1, h2, h3) { font-family: var(--display); font-weight: 600; line-height: 1.05; }
+    h1 { font-size: clamp(2.6rem, 5.3vw, 4.8rem); letter-spacing: -0.06em; }
+    h2 { font-size: clamp(1.5rem, 2.35vw, 2.125rem); letter-spacing: -0.04em; }
+    h3 { font-size: 1.25rem; letter-spacing: -0.025em; }
+    :is(figure, img, pre, details, button, select, input) { border-radius: 0; }
+  }
+  [data-page="home"] main > :is(header, section) > a {
+    display: inline-flex;
+    align-items: center;
+    place-self: start;
+    gap: 1.5rem;
+    margin-top: 0;
+    padding: 0.95rem 1.25rem;
+    font: 600 0.875rem/1.35 var(--mono);
+    color: var(--on-accent);
+    background: var(--accent);
+    text-decoration: none;
+    border-radius: 0;
+    &::after { content: '→' / ''; }
+    &:hover { color: var(--paper); background: var(--ink); }
+  }
+
+  /* The cover and each long-form entry share a measured illustration plate. */
+  :is(main, main > article) > header:has(> figure) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    justify-items: start;
+    padding-block: var(--tech-gap);
+    text-align: start;
+    max-width: none;
+    margin: 0;
+
+    > * { margin: 0; }
+    > p { color: var(--soft); font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.5; max-width: 37ch; }
+    > figure {
+      --frame: clamp(0.75rem, 1.4vw, 1.125rem);
+      position: relative;
+      width: 100%;
+      aspect-ratio: 10 / 7;
+      background: var(--tech-tint);
+      border: 1px solid var(--rule);
+    }
+    > figure::before, > figure::after {
+      content: '';
+      position: absolute;
+      inset-inline: var(--frame);
+      height: calc(var(--frame) * 0.4);
+      background: var(--tech-scale);
+    }
+    > figure::before { top: 0; }
+    > figure::after { bottom: 0; }
+    > figure img {
+      position: absolute;
+      inset: var(--frame);
+      width: calc(100% - 2 * var(--frame));
+      height: calc(100% - 2 * var(--frame));
+      object-fit: cover;
+    }
+  }
+  [data-page="home"] main > header h1 { font-size: clamp(3.25rem, 7vw, 5.75rem); max-width: 10ch; }
+  [data-page="home"] main > header:has(> pre) {
+    > h1 { font-size: clamp(2.25rem, 4vw, 3.75rem); max-width: 17ch; }
+    > pre {
+      width: 100%;
+      min-width: 0;
+      padding: 1.25rem;
+      background: var(--plate);
+      color: var(--plate-ink);
+      font: 0.8125rem/1.6 var(--mono);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    > pre samp { font: inherit; color: var(--plate-accent); }
+  }
+  @media (min-width: 50rem) {
+    :is(main, main > article) > header:has(> figure) {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      column-gap: clamp(2rem, 4.5vw, 4rem);
+      align-content: center;
+      > * { grid-column: 2; }
+      > :first-child { align-self: end; }
+      > figure { grid-column: 1; grid-row: 1 / -1; align-self: center; }
+    }
+    main > header:has(> figure) { grid-template-rows: repeat(3, auto); }
+    main > article > header:has(> figure), main > header:has(> pre) { grid-template-rows: repeat(4, auto); }
+  }
+
+  /* A serial number in the margin marks each section of the manual. */
+  [data-page="home"] main, main > article { counter-reset: chapter; }
+  [data-page="home"] main > section, main > article > section {
+    padding-block: var(--tech-gap);
+    margin: 0;
+    border-top: 1px solid var(--rule);
+    counter-increment: chapter;
+    > h2 { display: flex; gap: 0.8rem; align-items: baseline; margin: 0 0 1.5rem; }
+    > h2::before {
+      content: counter(chapter, decimal-leading-zero) / '';
+      color: var(--accent);
+      font: var(--tech-label);
+      border-bottom: 2px solid;
+      padding-bottom: 0.125rem;
+    }
+  }
+  [data-page="home"] main > section {
+    border-color: var(--ink);
+    > ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: var(--tech-gap);
+    }
+    > ul > li {
+      border-inline-start: 2px solid var(--accent);
+      padding-inline-start: 1rem;
+      margin: 0;
+      line-height: 1.5;
+      color: var(--soft);
+    }
+    > ul strong { display: block; color: var(--ink); margin-bottom: 0.35rem; }
+    > details { border-bottom: 1px solid var(--rule); padding-block: 1rem; }
+    > details summary { font-weight: 600; }
+    > p { max-width: 56ch; margin-bottom: 1.25rem; }
+    > blockquote + p { margin-top: 0.75rem; }
+  }
+  body:not([data-page="slides"]) main blockquote {
+    background: var(--tech-tint);
+    border-inline-start: 4px solid var(--accent);
+    padding: var(--tech-gap);
+    margin-inline: 0;
+    font: 500 clamp(1.25rem, 2vw, 1.75rem)/1.35 var(--sans);
+    letter-spacing: -0.025em;
+  }
+  body:not([data-page="slides"]) main th { background: var(--tech-tint); color: var(--ink); }
+  body:not([data-page="slides"]) main :is(th, td) { padding: 0.85rem 1rem; border-bottom: 1px solid var(--rule); }
+  @media (max-width: 40rem) {
+    [data-page="home"] main > section :is(th, td) { padding: 0.65rem 0.4rem; overflow-wrap: break-word; font-size: 0.875rem; }
+  }
+
+  /* Lists read across, like a register. At narrow widths the metrics drop below
+     the title instead of forcing three narrow columns of text. */
+  :is([data-page="blog"], [data-page="directory"]) main > header {
+    display: grid;
+    gap: 1rem var(--tech-gap);
+    align-items: end;
+    padding-block: clamp(2rem, 5vw, 4rem);
+    text-align: start;
+    > * { margin: 0; }
+    > p { max-width: 48ch; color: var(--soft); }
+    @media (min-width: 48rem) { grid-template-columns: 1fr 1fr; }
+  }
+  main > section:has(> article) { display: block; counter-reset: entry; }
+  main > section > article:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem var(--tech-gap);
+    padding-block: 1.25rem;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+    counter-increment: entry;
+    > * { margin: 0; }
+    > figure img { width: 100%; aspect-ratio: 10/7; object-fit: cover; }
+    > header { padding: 0; }
+    > header small { display: block; color: var(--accent); }
+    > header small::before { content: counter(entry, decimal-leading-zero) ' / ' / ''; }
+    > header :is(h2, h3) { font-size: clamp(1.375rem, 2vw, 1.75rem); letter-spacing: -0.04em; margin: 0.4rem 0; }
+    > header a { text-decoration: none; color: var(--ink); }
+    > header a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+    > header p { font-size: 0.9375rem; line-height: 1.45; color: var(--soft); margin: 0; }
+    @media (min-width: 34rem) {
+      grid-template-columns: clamp(8.5rem, 16vw, 13rem) minmax(0, 1fr);
+      > figure { grid-row: 1 / 3; }
+      > footer { grid-column: 2; }
+    }
+    @media (min-width: 64rem) {
+      grid-template-columns: clamp(9rem, 14vw, 12rem) minmax(0, 1fr) auto;
+      > figure { grid-row: 1; }
+      > footer { grid-column: 3; min-width: 11rem; text-align: end; }
+    }
+  }
+  main > section > article > footer ul, main > article > header > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0;
+    margin: 0;
+    padding: 0;
+    font: var(--tech-label);
+    list-style: none;
+    > li { margin: 0; padding: 0 0.8rem; }
+    > li + li { border-inline-start: 1px solid var(--rule); }
+    > li:first-child { padding-inline-start: 0; }
+    > li:last-child { padding-inline-end: 0; }
+  }
+  @media (min-width: 64rem) {
+    main > section > article > footer ul {
+      display: grid;
+      grid-template-columns: 4.5rem 6.5rem 5rem;
+      text-align: center;
+      > li { padding-inline: 0; }
+    }
+  }
+
+  :is([data-page="post"], [data-page="walk"]) main > article {
+    max-width: none;
+    > header h1 { font-size: clamp(2.375rem, 4vw, 3.75rem); }
+    > section, > footer { max-width: none; }
+    @media (min-width: 54rem) {
+      > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) min(68%, 42rem);
+        gap: 1.25rem var(--tech-gap);
+        > h2 { max-width: 20ch; }
+        > :not(h2) { grid-column: 2; margin-block: 0; }
+      }
+    }
+  }
+  [data-page="docs"] main {
+    > aside strong { display: block; border-top: 2px solid var(--ink); padding-top: 0.8rem; }
+    > aside a { font-size: 0.9375rem; }
+    > aside a[aria-current] { padding-inline: 0.75rem; background: var(--tech-tint); box-shadow: inset 3px 0 var(--accent); font-weight: 600; }
+    > article > header h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
+    > article > section h2 { font-size: 1.5rem; }
+    pre { color: var(--paper); background: var(--ink); border-inline-start: 4px solid var(--accent); }
+    pre code { color: inherit; background: transparent; }
+  }
+}

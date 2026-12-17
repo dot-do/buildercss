@@ -4,6 +4,12 @@
   "version": "1.0.0",
   "description": "Semantic HTML templates with pure CSS styling",
   "scripts": {
+    "buildercss": "node package/cli/index.mjs",
+    "cli:test": "pnpm --filter @buildercss/core test",
+    "site": "pnpm --filter site dev",
+    "site:build": "pnpm --filter site build",
+    "site:publish": "node apps/site/src/publish.mjs",
+    "site:test": "pnpm --filter site test",
     "build": "turbo build",
     "dev": "turbo dev",
     "lint": "turbo lint",
@@ -13,7 +19,8 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.17",
     "tailwindcss": "^4.1.17",
-    "turbo": "^2.3.3"
+    "turbo": "^2.3.3",
+    "wrangler": "4.112.0"
   },
   "repository": {
     "type": "git",
